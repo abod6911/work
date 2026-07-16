@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مهاب | نظام الطلبات</title>
+
+  <!-- خطوط عربية من جوجل: خط عرض (ريم كوفي) وخط أساسي (تجوال) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400..700&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== شاشة الخلفية العلامة التجارية (تظهر خلف كل الصفحات) ===================== -->
+  <div class="brand-watermark" aria-hidden="true">
+    <span class="stamp-ring">
+      <span class="stamp-text">مهاب</span>
+    </span>
+  </div>
+
+  <!-- ===================== صفحة تسجيل الدخول ===================== -->
+  <main id="page-login" class="auth-page">
+    <div class="auth-wrapper">
+
+      <!-- اللوحة الجانبية: هوية الشركة -->
+      <section class="auth-brand">
+        <div class="brand-seal">
+          <span>م</span>
+        </div>
+        <h1 class="brand-name">مهاب</h1>
+        <p class="brand-tagline">نظام تسجيل الطلبات وإرسالها مباشرة عبر واتساب</p>
+        <ul class="brand-points">
+          <li>تسجيل بيانات العملاء بسهولة</li>
+          <li>حفظ الطلبات تلقائياً على جهازك</li>
+          <li>إرسال الطلب بضغطة واحدة عبر واتساب</li>
+        </ul>
+        <div class="perforated-edge" aria-hidden="true"></div>
+      </section>
+
+      <!-- اللوحة الجانبية: نموذج الدخول -->
+      <section class="auth-form-panel">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" id="tab-login-btn" data-target="form-login">تسجيل الدخول</button>
+          <button class="tab-btn" id="tab-signup-btn" data-target="form-signup">حساب جديد</button>
+        </div>
+
+        <!-- نموذج تسجيل الدخول -->
+        <form id="form-login" class="auth-form" novalidate>
+          <h2 class="form-title">أهلاً بعودتك</h2>
+          <p class="form-subtitle">سجّل الدخول لمتابعة إدارة طلباتك</p>
+
+          <label class="field">
+            <span class="field-label">اسم المستخدم</span>
+            <input type="text" id="login-username" placeholder="اكتب اسم المستخدم" required>
+          </label>
+
+          <label class="field">
+            <span class="field-label">كلمة المرور</span>
+            <input type="password" id="login-password" placeholder="اكتب كلمة المرور" required>
+          </label>
+
+          <p class="form-error" id="login-error"></p>
+
+          <button type="submit" class="btn btn-primary btn-block">دخول</button>
+        </form>
+
+        <!-- نموذج إنشاء حساب جديد -->
+        <form id="form-signup" class="auth-form hidden" novalidate>
+          <h2 class="form-title">إنشاء حساب جديد</h2>
+          <p class="form-subtitle">أنشئ حسابك لتبدأ باستخدام النظام</p>
+
+          <label class="field">
+            <span class="field-label">اسم المستخدم</span>
+            <input type="text" id="signup-username" placeholder="اختر اسم مستخدم" required>
+          </label>
+
+          <label class="field">
+            <span class="field-label">كلمة المرور</span>
+            <input type="password" id="signup-password" placeholder="اختر كلمة مرور" required>
+          </label>
+
+          <label class="field">
+            <span class="field-label">تأكيد كلمة المرور</span>
+            <input type="password" id="signup-password-confirm" placeholder="أعد كتابة كلمة المرور" required>
+          </label>
+
+          <p class="form-error" id="signup-error"></p>
+          <p class="form-success" id="signup-success"></p>
+
+          <button type="submit" class="btn btn-primary btn-block">إنشاء الحساب</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===================== لوحة التحكم (تظهر بعد تسجيل الدخول) ===================== -->
+  <main id="page-dashboard" class="dashboard-page hidden">
+
+    <!-- الشريط العلوي -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-seal small"><span>م</span></div>
+        <div>
+          <h1 class="topbar-title">مهاب</h1>
+          <p class="topbar-subtitle">نظام تسجيل الطلبات</p>
+        </div>
+      </div>
+      <div class="topbar-user">
+        <span id="welcome-user" class="welcome-text"></span>
+        <button id="logout-btn" class="btn btn-ghost">تسجيل الخروج</button>
+      </div>
+    </header>
+
+    <div class="dashboard-grid">
+
+      <!-- بطاقة نموذج الطلب -->
+      <section class="card order-card">
+        <div class="card-header">
+          <h2>طلب جديد</h2>
+          <span class="card-header-line" aria-hidden="true"></span>
+        </div>
+
+        <form id="order-form" novalidate>
+          <label class="field">
+            <span class="field-label">اسم العميل</span>
+            <input type="text" id="customer-name" placeholder="مثال: أحمد محمد" required>
+          </label>
+
+          <label class="field">
+            <span class="field-label">رقم الجوال</span>
+            <input type="tel" id="customer-phone" placeholder="مثال: 05xxxxxxxx" required>
+          </label>
+
+          <label class="field">
+            <span class="field-label">الموقع / العنوان</span>
+            <input type="text" id="customer-location" placeholder="الحي، الشارع، أقرب معلم" required>
+          </label>
+
+          <label class="field">
+            <span class="field-label">تفاصيل الطلب</span>
+            <textarea id="order-details" rows="5" placeholder="اكتب تفاصيل الطلب هنا..." required></textarea>
+          </label>
+
+          <p class="form-error" id="order-error"></p>
+
+          <div class="order-actions">
+            <button type="submit" class="btn btn-secondary">حفظ الطلب</button>
+            <button type="button" id="send-whatsapp-btn" class="btn btn-whatsapp">
+              <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                <path d="M12.001 2C6.478 2 2 6.478 2 12c0 1.85.51 3.664 1.475 5.243L2 22l4.865-1.437A9.953 9.953 0 0 0 12.001 22C17.523 22 22 17.522 22 12S17.523 2 12.001 2zm0 18.03c-1.652 0-3.267-.44-4.674-1.276l-.335-.198-2.889.853.858-2.812-.218-.344A8.02 8.02 0 0 1 3.97 12c0-4.42 3.6-8.02 8.03-8.02 4.42 0 8.02 3.6 8.02 8.02 0 4.42-3.6 8.03-8.02 8.03z"/>
+              </svg>
+              إرسال الطلب عبر واتساب
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- بطاقة قائمة الطلبات المحفوظة -->
+      <section class="card orders-list-card">
+        <div class="card-header">
+          <h2>الطلبات المحفوظة</h2>
+          <span class="card-header-line" aria-hidden="true"></span>
+        </div>
+
+        <div id="orders-empty" class="empty-state">
+          <p>لا توجد طلبات محفوظة بعد.</p>
+          <p class="empty-hint">أضف طلبك الأول من النموذج المجاور.</p>
+        </div>
+
+        <div id="orders-list" class="orders-list"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- قالب بطاقة الطلب الواحدة (يُستخدم من JavaScript) -->
+  <template id="order-item-template">
+    <article class="order-item">
+      <div class="order-item-top">
+        <span class="order-item-name"></span>
+        <span class="order-item-date"></span>
+      </div>
+      <p class="order-item-row"><strong>الجوال:</strong> <span class="order-item-phone"></span></p>
+      <p class="order-item-row"><strong>الموقع:</strong> <span class="order-item-location"></span></p>
+      <p class="order-item-details"></p>
+      <div class="order-item-actions">
+        <button class="btn btn-whatsapp-mini" type="button">إرسال عبر واتساب</button>
+        <button class="btn btn-delete-mini" type="button">حذف</button>
+      </div>
+      <div class="perforated-edge small" aria-hidden="true"></div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
